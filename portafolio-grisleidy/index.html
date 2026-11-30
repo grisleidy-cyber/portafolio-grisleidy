@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060b14">
+<title>Grisleidy Ceballos Alfaro · Portafolio de proyectos · Ingeniería en TIC</title>
+<meta name="description" content="Portafolio de proyectos de Grisleidy Ceballos Alfaro, estudiante de 9.º semestre de Ingeniería en TIC. Desarrollo de software, bases de datos y soporte técnico.">
+<meta property="og:title" content="Grisleidy Ceballos Alfaro · Portafolio de proyectos">
+<meta property="og:description" content="Desarrollo de software, bases de datos y soporte técnico. Disponible para residencia profesional.">
+<meta property="og:image" content="foto.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23060b14%22/><text x=%2232%22 y=%2243%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2228%22 fill=%22%2352d1a0%22>GC</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --espacio:#060b14; --espacio-2:#0b1424; --panel:rgba(18,30,48,.62); --panel-solido:#101c2e;
+  --borde:rgba(148,170,196,.16); --borde-fuerte:rgba(148,170,196,.3);
+  --blanco:#eef3f8; --gris:#9aa8b8; --gris-osc:#647487;
+  --azul:#3b82f6; --azul-claro:#7fb0ff; --verde:#22b07d; --menta:#52d1a0;
+  --grad:linear-gradient(110deg,var(--azul),var(--menta));
+  --display:"Outfit",system-ui,sans-serif; --texto:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--texto);color:var(--blanco);background:var(--espacio);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.ancho{width:min(1140px,92vw);margin-inline:auto;position:relative}
+
+/* ===== fondo de estrellas ===== */
+#estrellas{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+.nebulosa{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none;animation:flota 18s ease-in-out infinite}
+.nebulosa.n1{width:520px;height:520px;background:var(--azul);top:-140px;right:-120px}
+.nebulosa.n2{width:460px;height:460px;background:var(--verde);bottom:-180px;left:-160px;animation-delay:-7s}
+@keyframes flota{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,40px) scale(1.1)}}
+
+/* ===== progreso ===== */
+.progreso{position:fixed;inset:0 0 auto 0;height:3px;z-index:70;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p,0));box-shadow:0 0 12px var(--menta)}
+
+/* ===== menú tipo píldora ===== */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(11,20,36,.7);border:1px solid var(--borde);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.nav a{position:relative;z-index:1;padding:9px 18px;border-radius:999px;font-size:.88rem;font-weight:600;text-decoration:none;color:var(--gris);transition:color .3s;white-space:nowrap}
+.nav a.activo,.nav a:hover{color:#fff}
+.nav .indicador{position:absolute;z-index:0;top:6px;height:calc(100% - 12px);border-radius:999px;background:rgba(59,130,246,.22);border:1px solid rgba(127,176,255,.35);transition:left .45s cubic-bezier(.3,.8,.3,1),width .45s cubic-bezier(.3,.8,.3,1)}
+@media (max-width:640px){.nav a{padding:8px 11px;font-size:.78rem}.nav .ocultar-movil{display:none}}
+
+/* ===== dock flotante ===== */
+.dock{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);z-index:60;display:flex;gap:6px;padding:8px;border-radius:20px;background:rgba(11,20,36,.75);border:1px solid var(--borde);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.45);transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.dock.visible{transform:translateX(-50%)}
+.dock a{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:var(--gris);background:rgba(255,255,255,.04);transition:transform .25s,color .25s,background .25s}
+.dock a:hover{transform:translateY(-6px) scale(1.12);color:#fff;background:rgba(82,209,160,.18)}
+.dock svg{width:20px;height:20px}
+.dock a::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);padding:5px 10px;border-radius:8px;background:var(--panel-solido);border:1px solid var(--borde);font-size:.72rem;font-weight:600;white-space:nowrap;color:var(--blanco);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.dock a:hover::after{opacity:1;transform:translateX(-50%)}
+
+/* ===== botones ===== */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:.95rem;border:0;cursor:pointer;font-family:var(--texto);transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn svg{width:18px;height:18px}
+.btn-azul{background:var(--azul);color:#fff;box-shadow:0 10px 30px rgba(59,130,246,.45)}
+.btn-azul:hover{box-shadow:0 14px 38px rgba(59,130,246,.6)}
+.btn-borde{background:rgba(255,255,255,.04);color:var(--blanco);border:1px solid var(--borde-fuerte)}
+.btn-borde:hover{border-color:var(--menta);background:rgba(82,209,160,.08)}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 90px;overflow:hidden}
+.palabra-fondo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:900;font-size:clamp(5rem,17vw,15rem);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(148,170,196,.09);white-space:nowrap;pointer-events:none;user-select:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .9fr;gap:60px;align-items:center}
+.disponible{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(82,209,160,.08);border:1px solid rgba(82,209,160,.28);font-size:.82rem;font-weight:600;color:#bfeedd}
+.punto{width:8px;height:8px;border-radius:50%;background:var(--menta);box-shadow:0 0 0 4px rgba(82,209,160,.25);animation:latido 2s infinite}
+@keyframes latido{50%{box-shadow:0 0 0 9px rgba(82,209,160,0)}}
+.hola{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--azul-claro);margin:26px 0 0}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.9rem,7vw,5.4rem);line-height:.98;letter-spacing:-.035em;margin:4px 0 18px}
+h1 .linea2{display:block;background:linear-gradient(100deg,#ffffff 30%,#8a9bb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .linea1{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:brillo 6s ease-in-out infinite}
+@keyframes brillo{50%{background-position:100% 0}}
+.rol{font-family:var(--mono);font-size:1rem;color:var(--menta);margin:0 0 16px;min-height:1.7em}
+.rol::before{content:"> ";color:var(--gris-osc)}
+.cursor{display:inline-block;width:9px;height:1.1em;background:var(--menta);vertical-align:-3px;margin-left:3px;animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+.sub{font-size:1.06rem;color:var(--gris);max-width:46ch;margin:0 0 30px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+.foto-zona{position:relative;justify-self:center;width:min(380px,80vw);aspect-ratio:4/5}
+.halo{position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.45),rgba(34,176,125,.18) 45%,transparent 70%);filter:blur(20px);animation:respira 5s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.08);opacity:.8}}
+.orbita{position:absolute;inset:-6%;border-radius:50%;border:1px dashed rgba(127,176,255,.25);animation:gira 30s linear infinite}
+.orbita::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--menta);box-shadow:0 0 14px var(--menta)}
+.orbita.o2{inset:4%;animation-duration:22s;animation-direction:reverse;border-color:rgba(82,209,160,.2)}
+.orbita.o2::before{background:var(--azul-claro);box-shadow:0 0 14px var(--azul-claro);top:auto;bottom:-5px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.foto-zona .foto{position:absolute;inset:8%;border-radius:28px;overflow:hidden;border:1px solid var(--borde-fuerte);box-shadow:0 30px 70px rgba(0,0,0,.55);transform-style:preserve-3d;transition:transform .2s}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(6,11,20,.55))}
+.insignia{position:absolute;z-index:2;padding:10px 14px;border-radius:14px;background:rgba(11,20,36,.85);border:1px solid var(--borde-fuerte);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.45);font-size:.78rem;line-height:1.3;animation:sube 5s ease-in-out infinite}
+.insignia b{display:block;font-family:var(--display);font-size:.98rem;color:var(--menta)}
+.insignia.i1{right:-6%;bottom:16%}
+.insignia.i2{left:-8%;top:14%;font-family:var(--mono);color:var(--azul-claro);animation-delay:-2.5s}
+@keyframes sube{50%{transform:translateY(-10px)}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.foto-zona{order:-1;width:min(290px,72vw)}.insignia.i2{left:-4%}.insignia.i1{right:-4%}}
+
+/* entrada inicial */
+.entra{opacity:0;transform:translateY(26px);filter:blur(6px);animation:entra 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes entra{to{opacity:1;transform:none;filter:none}}
+
+/* ===== secciones ===== */
+section{scroll-margin-top:90px}
+.bloque{position:relative;padding:110px 0}
+.titulo{position:relative;text-align:center;margin-bottom:56px}
+.titulo .fantasma{position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);font-family:var(--display);font-weight:900;font-size:clamp(3.2rem,10vw,7.5rem);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(148,170,196,.1);white-space:nowrap;pointer-events:none;z-index:-1}
+.titulo .etq{font-family:var(--mono);font-size:.8rem;color:var(--menta);letter-spacing:.08em}
+.titulo h2{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.025em;line-height:1.08;margin:8px 0 0}
+.titulo h2 .azul{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.titulo p{max-width:56ch;margin:14px auto 0;color:var(--gris)}
+
+.panel{background:var(--panel);border:1px solid var(--borde);border-radius:var(--r);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* ===== sobre mí ===== */
+.sobre{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:stretch}
+.sobre .texto{padding:36px}
+.sobre .texto p{font-size:1.08rem;color:#c8d3de;margin:0 0 16px}
+.sobre .texto p:last-child{margin:0}
+.sobre .texto strong{color:#fff}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cifra{position:relative;padding:24px;overflow:hidden;transition:transform .3s,border-color .3s}
+.cifra:hover{transform:translateY(-4px);border-color:rgba(82,209,160,.45)}
+.cifra b{display:block;font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cifra > span{display:block;margin-top:8px;font-size:.86rem;color:var(--gris)}
+@media (max-width:860px){.sobre{grid-template-columns:1fr}}
+
+/* ===== pestañas ===== */
+.pestanas{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 40px;padding:6px;width:max-content;max-width:100%;border-radius:16px}
+.pestanas button{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:0;background:transparent;color:var(--gris);font-family:var(--texto);font-weight:700;font-size:.9rem;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.pestanas button svg{width:17px;height:17px}
+.pestanas button:hover{color:#fff}
+.pestanas button[aria-selected="true"]{background:var(--azul);color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.45)}
+.panel-tab{display:none}
+.panel-tab.activo{display:block;animation:aparecer .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes aparecer{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (max-width:640px){.pestanas{width:100%}.pestanas button{flex:1 1 40%;justify-content:center;padding:10px 12px}}
+
+/* ===== proyectos ===== */
+.proyectos{display:grid;gap:30px}
+.proy{display:grid;grid-template-columns:1fr 1.05fr;overflow:hidden;transition:transform .4s,border-color .4s,box-shadow .4s}
+.proy:hover{transform:translateY(-6px);border-color:rgba(127,176,255,.4);box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 0 1px rgba(127,176,255,.1)}
+.proy:nth-child(even){grid-template-columns:1.05fr 1fr}
+.proy:nth-child(even) .galeria{order:2}
+.galeria{position:relative;min-height:360px;background:var(--espacio-2);overflow:hidden}
+.galeria .slide{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 7s ease}
+.galeria .slide.activa{opacity:1;transform:scale(1)}
+.galeria .slide::before{content:"";position:absolute;inset:-30px;background:var(--src) center/cover no-repeat;filter:blur(22px) brightness(.45) saturate(1.2)}
+.galeria img{position:relative;width:100%;height:100%;object-fit:contain;padding:18px;cursor:zoom-in;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55))}
+.galeria img{border-radius:6px}
+.galeria::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,11,20,.35),transparent 30%,transparent 70%,rgba(6,11,20,.5))}
+.vacia{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--gris);font-size:.88rem;background:radial-gradient(circle at 30% 30%,rgba(59,130,246,.3),transparent 55%),radial-gradient(circle at 75% 75%,rgba(34,176,125,.28),transparent 55%)}
+.vacia b{display:block;font-family:var(--display);font-size:1.15rem;color:#fff;margin-bottom:2px}
+.vacia svg{width:40px;height:40px;margin:0 auto 10px;color:var(--menta)}
+.puntos{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;z-index:3}
+.puntos button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s,background .3s}
+.puntos button.activo{width:28px;background:var(--menta)}
+.periodo-flota{position:absolute;top:18px;left:18px;z-index:3;padding:6px 13px;border-radius:999px;background:rgba(6,11,20,.7);border:1px solid var(--borde);backdrop-filter:blur(8px);font-family:var(--mono);font-size:.76rem}
+.proy-info{padding:34px 36px}
+.campo{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--azul-claro);margin-bottom:7px}
+.campo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--menta);box-shadow:0 0 8px var(--menta)}
+.proy h3{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1.15;letter-spacing:-.015em;margin:0 0 3px}
+.lugar{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris-osc)}
+.periodo-txt{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:8px;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.3);color:var(--azul-claro);font-weight:700;font-size:.8rem}
+.proy-cuerpo{display:grid;gap:18px;margin-top:22px;padding-top:22px;border-top:1px dashed var(--borde)}
+.proy-cuerpo p{margin:0;color:#c3cfdb}
+.proy-cuerpo ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.proy-cuerpo li{position:relative;padding-left:22px;color:#c3cfdb}
+.proy-cuerpo li::before{content:"▹";position:absolute;left:2px;color:var(--menta)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.74rem;padding:6px 11px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--borde);color:#c8d6e5;transition:border-color .2s,color .2s,transform .2s}
+.chip:hover{border-color:var(--menta);color:var(--menta);transform:translateY(-2px)}
+.medalla{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:4px 11px;border-radius:999px;background:linear-gradient(120deg,#f6d365,#fda085);color:#3b2a10;font-family:var(--texto);font-size:.74rem;font-weight:800;vertical-align:middle;letter-spacing:0}
+@media (max-width:900px){.proy,.proy:nth-child(even){grid-template-columns:1fr}.proy:nth-child(even) .galeria{order:0}.galeria{min-height:230px;aspect-ratio:16/10}.proy-info{padding:26px 22px}}
+
+/* ===== logros y formación ===== */
+.rejilla-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.tarjeta{position:relative;padding:30px;overflow:hidden;transition:transform .35s,border-color .35s}
+.tarjeta:hover{transform:translateY(-5px);border-color:rgba(82,209,160,.4)}
+.tarjeta .icono{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.3);font-size:1.5rem;margin-bottom:18px}
+.tarjeta h3{font-family:var(--display);font-size:1.3rem;font-weight:700;line-height:1.25;margin:6px 0 8px}
+.tarjeta p{margin:0;color:var(--gris)}
+.fecha{font-family:var(--mono);font-size:.76rem;color:var(--menta)}
+.tarjeta.oro{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,rgba(246,211,101,.1),rgba(59,130,246,.08) 60%),var(--panel)}
+.tarjeta.oro .icono{width:84px;height:84px;font-size:2.6rem;border-radius:22px;background:rgba(246,211,101,.12);border-color:rgba(246,211,101,.35);margin:0;animation:sube 4s ease-in-out infinite}
+.tarjeta.oro h3{font-size:1.6rem}
+@media (max-width:760px){.rejilla-2{grid-template-columns:1fr}.tarjeta.oro{grid-template-columns:1fr}}
+
+/* ===== tecnologías ===== */
+.tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tech-item{display:grid;justify-items:center;gap:12px;padding:26px 14px 20px;text-align:center;font-weight:600;font-size:.9rem;transition:transform .3s,border-color .3s,box-shadow .3s}
+.tech-item:hover{transform:translateY(-6px) scale(1.03);border-color:rgba(127,176,255,.45);box-shadow:0 18px 40px rgba(59,130,246,.18)}
+.tech-item .logo{display:grid;place-items:center;width:52px;height:52px}
+.tech-item .logo img{width:46px;height:46px;object-fit:contain;transition:transform .4s}
+.tech-item:hover .logo img{transform:rotate(-8deg) scale(1.12)}
+.tech-item .logo .letra{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--grad);font-family:var(--mono);font-size:.9rem;color:#fff}
+.tech-item small{display:block;font-weight:500;font-size:.74rem;color:var(--gris-osc);margin-top:-8px}
+.sub-tit{font-family:var(--display);font-size:1.25rem;font-weight:700;margin:40px 0 16px;display:flex;align-items:center;gap:10px}
+.sub-tit::after{content:"";flex:1;height:1px;background:var(--borde)}
+.blandas{display:flex;flex-wrap:wrap;gap:12px}
+.blandas span{padding:12px 18px;border-radius:14px;background:rgba(34,176,125,.08);border:1px solid rgba(82,209,160,.25);color:#cdeee2;font-weight:600;font-size:.9rem;transition:transform .25s,background .25s}
+.blandas span:hover{transform:translateY(-3px);background:rgba(34,176,125,.16)}
+.idiomas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.idioma{padding:20px 22px}
+.idioma .fila{display:flex;justify-content:space-between;font-weight:700}
+.idioma .fila small{font-weight:500;color:var(--gris)}
+.nivel{margin-top:12px;height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.nivel i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;box-shadow:0 0 12px rgba(82,209,160,.6);transition:width 1.5s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:640px){.idiomas{grid-template-columns:1fr}}
+
+/* ===== contacto ===== */
+.contacto-grid{overflow:hidden}
+.contacto-info{position:relative;padding:52px;text-align:center;background:linear-gradient(160deg,rgba(59,130,246,.22),rgba(34,176,125,.14));overflow:hidden}
+.contacto-info h3{font-family:var(--display);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.contacto-info p{color:#c8d3de;margin:0 auto 32px;max-width:52ch}
+.contacto-info .btn{margin-top:30px}
+.medios{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:left;max-width:760px;margin:0 auto}
+.medio{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(6,11,20,.35);border:1px solid var(--borde);text-decoration:none;transition:border-color .25s,transform .25s}
+.medio:hover{border-color:var(--menta);transform:translateY(-4px)}
+.medio svg{width:20px;height:20px;flex:none;color:var(--menta)}
+.medio small{display:block;font-size:.72rem;color:var(--gris)}
+@media (max-width:700px){.medios{grid-template-columns:1fr}.contacto-info{padding:34px 22px}}
+
+footer{padding:30px 0 110px;text-align:center;color:var(--gris-osc);font-size:.84rem}
+
+/* ===== visor ===== */
+.visor{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:4vw;background:rgba(3,6,12,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.visor.abierto{opacity:1;pointer-events:auto}
+.visor img{max-height:88vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:scale(.94);transition:transform .35s}
+.visor.abierto img{transform:none}
+.visor button{position:absolute;top:20px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--borde-fuerte);background:rgba(255,255,255,.08);color:#fff;font-size:1.4rem;cursor:pointer}
+
+/* ===== aparición al hacer scroll ===== */
+.aparece{opacity:0;transform:translateY(40px);filter:blur(4px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.aparece.visible{opacity:1;transform:none;filter:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .aparece,.entra{opacity:1;transform:none;filter:none}
+  .dock{transform:translateX(-50%)}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="estrellas" aria-hidden="true"></canvas>
+<span class="nebulosa n1"></span><span class="nebulosa n2"></span>
+<div class="progreso" id="progreso"></div>
+
+<!-- menú -->
+<nav class="nav" id="nav" aria-label="Secciones">
+  <span class="indicador" id="indicador"></span>
+  <a href="#inicio">Inicio</a>
+  <a href="#sobre-mi">Sobre mí</a>
+  <a href="#portafolio">Portafolio</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- dock de redes -->
+<div class="dock" id="dock">
+  <a href="mailto:grisialfaro4@gmail.com" data-tip="Correo" aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  <a href="tel:+524381116351" data-tip="Llamar" aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <a href="https://www.linkedin.com/in/grisleidy-ceballos-alfaro-4a361436a" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+  <a href="cv/CV_Grisleidy_Ceballos_Alfaro.pdf" download data-tip="Descargar CV" aria-label="Descargar CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg></a>
+  <a href="#inicio" data-tip="Subir" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></a>
+</div>
+
+<main>
+<!-- ================= INICIO ================= -->
+<section class="hero" id="inicio">
+  <span class="palabra-fondo" aria-hidden="true">PORTAFOLIO</span>
+  <div class="ancho hero-grid">
+    <div>
+      <span class="disponible entra" style="animation-delay:.1s"><i class="punto"></i>Disponible para residencia profesional · enero – junio</span>
+      <span class="hola entra" style="animation-delay:.25s">Hola, soy</span>
+      <h1 class="entra" style="animation-delay:.4s"><span class="linea1">Grisleidy</span><span class="linea2">Ceballos Alfaro</span></h1>
+      <p class="rol entra" style="animation-delay:.55s"><span id="escribe">Desarrolladora de software</span><span class="cursor"></span></p>
+      <p class="sub entra" style="animation-delay:.7s">Estudiante de 9.º semestre de Ingeniería en Tecnologías de la Información y Comunicaciones en el ITESP. Me gusta convertir procesos reales en sistemas que funcionan.</p>
+      <div class="acciones entra" style="animation-delay:.85s">
+        <a class="btn btn-azul" href="#portafolio">Ver proyectos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-borde" href="cv/CV_Grisleidy_Ceballos_Alfaro.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Descargar CV</a>
+      </div>
+    </div>
+    <div class="foto-zona entra" id="foto-zona" style="animation-delay:.5s">
+      <span class="halo"></span>
+      <span class="orbita"></span><span class="orbita o2"></span>
+      <div class="foto" id="foto"><img src="foto.jpg" alt="Fotografía de Grisleidy Ceballos Alfaro"></div>
+      <div class="insignia i1">🏆 <b>Finalista Nacional</b>HackaTec InnovaTecNM 2026</div>
+      <div class="insignia i2" style="display:flex;align-items:center;padding:8px 12px"><img src="logo_itesp.png" alt="Logo ITESP" style="height:34px;width:auto;max-width:none" onerror="this.parentNode.textContent='<dev /> ITESP'"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section class="bloque" id="sobre-mi">
+  <div class="ancho">
+    <div class="titulo aparece">
+      <span class="fantasma" aria-hidden="true">SOBRE MÍ</span>
+      <span class="etq">// sobre_mi</span>
+      <h2 data-revuelve>Tecnología con <span class="azul">orden y propósito</span></h2>
+    </div>
+    <div class="sobre">
+      <div class="panel texto aparece">
+        <p>Soy estudiante de <strong>9.º semestre de Ingeniería en TIC</strong>, con formación previa en Administración. Mi perfil está orientado al <strong>desarrollo de software</strong>, soporte técnico, bases de datos y optimización de procesos.</p>
+        <p>He desarrollado soluciones reales para el sector salud y comercial, y fui <strong>finalista nacional en HackaTec InnovaTecNM 2026</strong>. Busco realizar mi residencia profesional aportando adaptabilidad técnica, organización y compromiso.</p>
+      </div>
+      <div class="cifras aparece">
+        <div class="panel cifra"><b><span data-cuenta="9">0</span>.º</b><span>semestre de Ingeniería en TIC</span></div>
+        <div class="panel cifra"><b data-cuenta="3">0</b><span>proyectos con clientes y retos reales</span></div>
+        <div class="panel cifra"><b data-cuenta="6">0</b><span>lenguajes de programación</span></div>
+        <div class="panel cifra"><b>B1</b><span>nivel de inglés certificado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTAFOLIO ================= -->
+<section class="bloque" id="portafolio">
+  <div class="ancho">
+    <div class="titulo aparece">
+      <span class="fantasma" aria-hidden="true">PORTAFOLIO</span>
+      <span class="etq">// portafolio_de_proyectos</span>
+      <h2 data-revuelve>Mi <span class="azul">portafolio</span></h2>
+      <p>Proyectos, logros, formación y las herramientas con las que trabajo.</p>
+    </div>
+
+    <div class="pestanas panel aparece" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="t-proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Proyectos</button>
+      <button role="tab" aria-selected="false" data-tab="t-logros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Logros</button>
+      <button role="tab" aria-selected="false" data-tab="t-formacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 9 10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Formación</button>
+      <button role="tab" aria-selected="false" data-tab="t-tech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Tecnologías</button>
+    </div>
+
+    <!-- ===== PROYECTOS ===== -->
+    <div class="panel-tab activo" id="t-proyectos" role="tabpanel">
+      <div class="proyectos">
+
+        <article class="panel proy aparece">
+          <div class="galeria" data-galeria>
+            <span class="periodo-flota">2026</span>
+            <div class="slide"><img src="img/expedientes-1.png" alt="Sistema de Expedientes Clínicos, imagen 1"></div>
+            <div class="slide"><img src="img/expedientes-2.png" alt="Sistema de Expedientes Clínicos, imagen 2"></div>
+          </div>
+          <div class="proy-info">
+            <span class="campo">Nombre del proyecto</span>
+            <h3>Sistema de Expedientes Clínicos</h3>
+            <p class="lugar">Sanatorio Los Ángeles</p>
+            <span class="periodo-txt">Periodo: 2026</span>
+            <div class="proy-cuerpo">
+              <div><span class="campo">Aplicación</span><p>Aplicación web para el sector salud que digitaliza las consultas y los expedientes médicos del sanatorio, con generación de recetas en PDF.</p></div>
+              <div><span class="campo">Tecnologías</span><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">MySQL</span><span class="chip">PDF</span></div></div>
+              <div><span class="campo">Retos</span><ul>
+                <li>Pasar a digital un proceso que se llevaba en papel sin perder información.</li>
+                <li>Proteger los datos médicos con control de acceso según el rol de cada usuario.</li>
+                <li>Generar recetas en PDF con un formato claro y listo para imprimir.</li></ul></div>
+              <div><span class="campo">Rol desempeñado</span><p>Analista de requerimientos y desarrolladora web: levanté los requerimientos con el cliente e implementé el control de acceso por roles, la captura de datos y las recetas en PDF.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel proy aparece">
+          <div class="galeria" data-galeria>
+            <span class="periodo-flota">Nov 2026</span>
+            <div class="slide"><img src="img/hackatec-1.png" alt="HackaTec InnovaTecNM, imagen 1"></div>
+            <div class="slide"><img src="img/hackatec-2.png" alt="HackaTec InnovaTecNM, imagen 2"></div>
+          </div>
+          <div class="proy-info">
+            <span class="campo">Nombre del proyecto</span>
+            <h3>HackaTec InnovaTecNM <span class="medalla">🏆 Finalista Nacional</span></h3>
+            <p class="lugar">Reto Hackaher</p>
+            <span class="periodo-txt">Periodo: Noviembre 2026</span>
+            <div class="proy-cuerpo">
+              <div><span class="campo">Aplicación</span><p>Solución tecnológica diseñada en equipo para el Reto Hackaher, con la que el equipo clasificó a la etapa nacional.</p></div>
+              <div><span class="campo">Tecnologías</span><div class="chips"><span class="chip">Metodologías ágiles</span><span class="chip">Prototipado</span><span class="chip">Trabajo colaborativo</span></div></div>
+              <div><span class="campo">Retos</span><ul>
+                <li>Diseñar y presentar una solución completa en tiempo limitado.</li>
+                <li>Coordinar el trabajo del equipo con metodologías ágiles.</li>
+                <li>Defender la propuesta ante el jurado para pasar a la etapa nacional.</li></ul></div>
+              <div><span class="campo">Rol desempeñado</span><p>Integrante del equipo de desarrollo: participé en el diseño de la solución y en la organización del trabajo con metodologías ágiles.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel proy aparece">
+          <div class="galeria" data-galeria>
+            <span class="periodo-flota">2024</span>
+            <div class="slide"><img src="img/agrofertil_1.png" alt="Sitio web Agrofertil, imagen 1"></div>
+            <div class="slide"><img src="img/agrofertil-2.png" alt="Sitio web Agrofertil, imagen 2"></div>
+          </div>
+          <div class="proy-info">
+            <span class="campo">Nombre del proyecto</span>
+            <h3>Sitio web para empresa agrícola</h3>
+            <p class="lugar">Agrofertil</p>
+            <span class="periodo-txt">Periodo: 2024</span>
+            <div class="proy-cuerpo">
+              <div><span class="campo">Aplicación</span><p>Sitio web informativo para una empresa de agronomía, con información de sus productos y datos de contacto.</p></div>
+              <div><span class="campo">Tecnologías</span><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
+              <div><span class="campo">Retos</span><ul>
+                <li>Organizar la información de los productos para que fuera fácil de consultar.</li>
+                <li>Construir las páginas desde cero con HTML, CSS y JavaScript.</li></ul></div>
+              <div><span class="campo">Rol desempeñado</span><p>Desarrolladora front-end de apoyo: creé páginas del sitio y ayudé a organizar el contenido de productos y contacto.</p></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ===== LOGROS ===== -->
+    <div class="panel-tab" id="t-logros" role="tabpanel">
+      <div class="rejilla-2">
+        <div class="panel tarjeta oro">
+          <span class="icono">🏆</span>
+          <div>
+            <span class="fecha">Noviembre 2026</span>
+            <h3>Finalista Nacional · HackaTec InnovaTecNM</h3>
+            <p>Clasificación a la etapa nacional en el Reto Hackaher, diseñando en equipo una solución tecnológica bajo metodologías ágiles.</p>
+          </div>
+        </div>
+        <div class="panel tarjeta">
+          <span class="icono">🏥</span>
+          <span class="fecha">2026</span>
+          <h3>Sistema web para el sector salud</h3>
+          <p>Desarrollo de una aplicación web real para digitalizar consultas y expedientes del Sanatorio Los Ángeles.</p>
+        </div>
+        <div class="panel tarjeta">
+          <span class="icono">🌱</span>
+          <span class="fecha">2024</span>
+          <h3>Primer sitio web para un cliente</h3>
+          <p>Participación en el sitio web de Agrofertil, empresa dedicada a la agronomía.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FORMACIÓN ===== -->
+    <div class="panel-tab" id="t-formacion" role="tabpanel">
+      <div class="rejilla-2">
+        <div class="panel tarjeta">
+          <span class="icono">🎓</span>
+          <span class="fecha">2022 – Presente · 9.º semestre</span>
+          <h3>Ingeniería en Tecnologías de la Información y Comunicaciones</h3>
+          <p>Instituto Tecnológico Superior de Puruándiro (ITESP)</p>
+        </div>
+        <div class="panel tarjeta">
+          <span class="icono">📘</span>
+          <span class="fecha">2019 – 2022</span>
+          <h3>Bachillerato con Capacitación en Administración</h3>
+          <p>Colegio de Bachilleres del Estado de Michoacán (COBAEM)</p>
+        </div>
+        <div class="panel tarjeta">
+          <span class="icono">🌎</span>
+          <span class="fecha">Certificado escolar</span>
+          <h3>Inglés nivel B1</h3>
+          <p>Certificación del nivel de inglés B1 obtenida en la escuela.</p>
+        </div>
+        <div class="panel tarjeta">
+          <span class="icono">🤝</span>
+          <span class="fecha">Habilidades blandas</span>
+          <h3>Trabajo en equipo y organización</h3>
+          <p>Pensamiento lógico, resolución de problemas, gestión de tareas y aprendizaje autónomo.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TECNOLOGÍAS ===== -->
+    <div class="panel-tab" id="t-tech" role="tabpanel">
+      <div class="tech">
+        <div class="panel tech-item"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" data-letra="HTML"></span>HTML</div>
+        <div class="panel tech-item"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" data-letra="CSS"></span>CSS</div>
+        <div class="panel tech-item"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" data-letra="JS"></span>JavaScript</div>
+        <div class="panel tech-item"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" data-letra="C#"></span>C#</div>
+        <div class="panel tech-item"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" data-letra="Py"></span>Python</div>
+        <div class="panel tech-item"><span class="logo"><span class="letra">SQL</span></span>SQL</div>
+        <div class="panel tech-item"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" data-letra="My"></span>MySQL</div>
+        <div class="panel tech-item"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg" alt="" data-letra="Fb"></span>Firebase</div>
+        <div class="panel tech-item"><span class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg" alt="" data-letra="AS"></span>Android Studio</div>
+        <div class="panel tech-item"><span class="logo"><span class="letra">AI</span></span>App Inventor</div>
+        <div class="panel tech-item"><span class="logo"><span class="letra">🛡️</span></span>Redes y ciberseguridad</div>
+        <div class="panel tech-item"><span class="logo"><span class="letra">🛠️</span></span>Mantenimiento<small>de equipo</small></div>
+        <div class="panel tech-item"><span class="logo"><span class="letra">📊</span></span>Microsoft Office</div>
+        <div class="panel tech-item"><span class="logo"><span class="letra">G</span></span>Google Workspace</div>
+      </div>
+
+      <h3 class="sub-tit">Habilidades blandas</h3>
+      <div class="blandas">
+        <span>🧠 Pensamiento lógico y resolución de problemas</span>
+        <span>🗂️ Organización y gestión de tareas</span>
+        <span>🤝 Trabajo en equipo</span>
+        <span>📚 Aprendizaje autónomo</span>
+      </div>
+
+      <h3 class="sub-tit">Idiomas</h3>
+      <div class="idiomas">
+        <div class="panel idioma"><div class="fila">Español <small>Nativo</small></div><div class="nivel"><i data-w="100%"></i></div></div>
+        <div class="panel idioma"><div class="fila">Inglés <small>B1 · certificado escolar</small></div><div class="nivel"><i data-w="55%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="bloque" id="contacto">
+  <div class="ancho">
+    <div class="titulo aparece">
+      <span class="fantasma" aria-hidden="true">CONTACTO</span>
+      <span class="etq">// contacto</span>
+      <h2 data-revuelve>¿Trabajamos <span class="azul">juntos?</span></h2>
+    </div>
+    <div class="panel contacto-grid aparece">
+      <div class="contacto-info">
+        <h3>Hablemos de tu próximo proyecto.</h3>
+        <p>Estoy buscando realizar mi residencia profesional de enero a junio. Escríbeme y con gusto platicamos.</p>
+        <div class="medios">
+          <a class="medio" href="mailto:grisialfaro4@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Correo</small>grisialfaro4@gmail.com</span></a>
+          <a class="medio" href="tel:+524381116351"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small>Teléfono</small>438 111 6351</span></a>
+          <a class="medio" href="https://www.linkedin.com/in/grisleidy-ceballos-alfaro-4a361436a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg><span><small>LinkedIn</small>grisleidy-ceballos-alfaro</span></a>
+          <a class="medio" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Ubicación</small>Angamacutiro, Michoacán</span></a>
+        </div>
+        <a class="btn btn-azul" href="cv/CV_Grisleidy_Ceballos_Alfaro.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Descargar mi CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="anio"></span> Grisleidy Ceballos Alfaro · Hecho con HTML, CSS y JavaScript</footer>
+
+<div class="visor" id="visor" role="dialog" aria-label="Imagen ampliada"><button type="button" aria-label="Cerrar">×</button><img alt=""></div>
+
+<script>
+(() => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  /* ---------- cielo de estrellas ---------- */
+  const cv = document.getElementById('estrellas'), cx = cv.getContext('2d');
+  let W, H, estrellas = [], fugaces = [], mx = 0, my = 0;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const crear = () => {
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+    const n = Math.round(innerWidth * innerHeight / 3200);
+    estrellas = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, r:(Math.random()*1.3+.3)*dpr, z:Math.random()*.8+.2, f:Math.random()*Math.PI*2, c:Math.random()<.15 ? '127,176,255' : Math.random()<.12 ? '82,209,160' : '230,238,248'}));
+  };
+  crear(); addEventListener('resize', crear);
+  addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5); my = (e.clientY / innerHeight - .5); });
+  const dibujar = t => {
+    cx.clearRect(0, 0, W, H);
+    const sy = scrollY * dpr;
+    for (const s of estrellas) {
+      const a = quieto ? .7 : .45 + Math.sin(t * .002 + s.f) * .35;
+      let x = s.x - mx * 30 * s.z * dpr, y = (s.y - sy * s.z * .25 - my * 30 * s.z * dpr) % H;
+      if (y < 0) y += H;
+      cx.beginPath(); cx.arc(x, y, s.r, 0, 7); cx.fillStyle = `rgba(${s.c},${a})`; cx.fill();
+    }
+    if (!quieto && Math.random() < .006) fugaces.push({x:Math.random()*W*.8+W*.2, y:Math.random()*H*.4, v:(8+Math.random()*6)*dpr, l:1});
+    fugaces = fugaces.filter(f => f.l > 0);
+    for (const f of fugaces) {
+      const g = cx.createLinearGradient(f.x, f.y, f.x + 90*dpr, f.y - 45*dpr);
+      g.addColorStop(0, `rgba(200,225,255,${f.l})`); g.addColorStop(1, 'rgba(200,225,255,0)');
+      cx.strokeStyle = g; cx.lineWidth = 1.6*dpr; cx.beginPath(); cx.moveTo(f.x, f.y); cx.lineTo(f.x + 90*dpr, f.y - 45*dpr); cx.stroke();
+      f.x -= f.v; f.y += f.v / 2; f.l -= .018;
+    }
+    if (!quieto) requestAnimationFrame(dibujar);
+  };
+  requestAnimationFrame(dibujar);
+
+  /* ---------- foto que se inclina con el mouse ---------- */
+  const zona = document.getElementById('foto-zona'), foto = document.getElementById('foto');
+  if (!quieto && matchMedia('(hover:hover)').matches) {
+    zona.addEventListener('mousemove', e => {
+      const r = zona.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      foto.style.transform = `perspective(800px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+    });
+    zona.addEventListener('mouseleave', () => foto.style.transform = '');
+  }
+
+  /* ---------- menú, progreso y dock ---------- */
+  const prog = document.getElementById('progreso'), dock = document.getElementById('dock');
+  const nav = document.getElementById('nav'), ind = document.getElementById('indicador');
+  const enlaces = [...nav.querySelectorAll('a')];
+  const mover = a => { ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px'; };
+  const activar = id => enlaces.forEach(a => { const ok = a.getAttribute('href') === '#' + id; a.classList.toggle('activo', ok); if (ok) mover(a); });
+  activar('inicio'); addEventListener('resize', () => { const a = nav.querySelector('.activo'); a && mover(a); });
+  const alScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.setProperty('--p', max > 0 ? scrollY / max : 0);
+    dock.classList.toggle('visible', scrollY > innerHeight * .5);
+  };
+  addEventListener('scroll', alScroll, {passive:true}); alScroll();
+
+  /* ---------- texto que se escribe solo ---------- */
+  const frases = ['Desarrolladora de software', 'Bases de datos · Firebase · MySQL', 'Soporte técnico y redes', 'Finalista nacional HackaTec 2026'];
+  const escribe = document.getElementById('escribe');
+  if (!quieto) {
+    let f = 0, i = frases[0].length, borrando = true;
+    const paso = () => {
+      if (borrando) { i--; if (i <= 0) { borrando = false; f = (f + 1) % frases.length; } }
+      else { i++; if (i >= frases[f].length) { borrando = true; escribe.textContent = frases[f]; return setTimeout(paso, 2200); } }
+      escribe.textContent = frases[f].slice(0, Math.max(i, 0));
+      setTimeout(paso, borrando ? 40 : 80);
+    };
+    setTimeout(paso, 2800);
+  }
+
+  /* ---------- títulos que se "revuelven" ---------- */
+  const signos = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/#*';
+  const revolver = h => {
+    if (quieto) return;
+    const nodos = []; const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) nodos.push([w.currentNode, w.currentNode.textContent]);
+    let k = 0; const total = 18;
+    const it = setInterval(() => {
+      k++;
+      nodos.forEach(([n, orig]) => n.textContent = [...orig].map((c, i) => c === ' ' || i < (orig.length * k / total) ? c : signos[Math.random() * signos.length | 0]).join(''));
+      if (k >= total) { clearInterval(it); nodos.forEach(([n, o]) => n.textContent = o); }
+    }, 40);
+  };
+
+  /* ---------- contadores y barras ---------- */
+  const contar = el => {
+    const fin = +el.dataset.cuenta, t0 = performance.now(), dur = 1300;
+    if (quieto) return el.textContent = fin;
+    const tick = t => { const k = Math.min((t - t0) / dur, 1); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const llenarBarras = cont => cont.querySelectorAll('.nivel i').forEach(b => b.style.width = b.dataset.w);
+
+  /* ---------- aparición al hacer scroll ---------- */
+  const mostrar = el => {
+    el.classList.add('visible');
+    el.querySelectorAll('[data-cuenta]').forEach(contar);
+    el.querySelectorAll('[data-revuelve]').forEach(revolver);
+  };
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { mostrar(e.target); obs.unobserve(e.target); } }), {threshold:.12});
+    document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
+    const obsMenu = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && activar(e.target.id)), {rootMargin:'-45% 0px -50% 0px'});
+    ['inicio','sobre-mi','portafolio','contacto'].forEach(id => obsMenu.observe(document.getElementById(id)));
+  } else document.querySelectorAll('.aparece').forEach(mostrar);
+
+  /* ---------- pestañas ---------- */
+  const botones = [...document.querySelectorAll('[data-tab]')];
+  botones.forEach(b => b.addEventListener('click', () => {
+    botones.forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.panel-tab').forEach(p => p.classList.toggle('activo', p.id === b.dataset.tab));
+    const panel = document.getElementById(b.dataset.tab);
+    panel.querySelectorAll('.aparece').forEach(el => el.classList.add('visible'));
+    panel.querySelectorAll('.tech-item, .tarjeta, .blandas span').forEach((el, n) => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = `aparecer .55s ${n * 45}ms both cubic-bezier(.2,.7,.2,1)`; });
+    setTimeout(() => llenarBarras(panel), 300);
+  }));
+
+  /* ---------- logos que no cargan → letras ---------- */
+  document.querySelectorAll('img[data-letra]').forEach(img => {
+    const cambiar = () => { const s = document.createElement('span'); s.className = 'letra'; s.textContent = img.dataset.letra; img.replaceWith(s); };
+    if (img.complete && !img.naturalWidth) cambiar(); else img.addEventListener('error', cambiar);
+  });
+
+  /* ---------- galerías ---------- */
+  const visor = document.getElementById('visor'), visorImg = visor.querySelector('img');
+  const cerrar = () => visor.classList.remove('abierto');
+  visor.addEventListener('click', e => { if (e.target !== visorImg) cerrar(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  document.querySelectorAll('[data-galeria]').forEach(gal => {
+    const prep = [...gal.querySelectorAll('.slide')].map(s => {
+      const img = s.querySelector('img');
+      return new Promise(ok => {
+        if (img.complete) { if (img.naturalWidth) return ok(s); s.remove(); return ok(null); }
+        img.addEventListener('load', () => ok(s));
+        img.addEventListener('error', () => { s.remove(); ok(null); });
+      });
+    });
+    Promise.all(prep).then(r => {
+      const slides = r.filter(Boolean);
+      if (!slides.length) {
+        gal.insertAdjacentHTML('beforeend', '<div class="vacia"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><b>Imágenes del proyecto</b>Próximamente</div></div>');
+        return;
+      }
+      let actual = 0, timer, pts = [];
+      slides.forEach(s => s.style.setProperty('--src', `url("${s.querySelector('img').src}")`));
+      slides.forEach(s => s.querySelector('img').addEventListener('click', e => { visorImg.src = e.target.src; visorImg.alt = e.target.alt; visor.classList.add('abierto'); }));
+      const ir = n => { slides[actual].classList.remove('activa'); pts[actual]?.classList.remove('activo'); actual = (n + slides.length) % slides.length; slides[actual].classList.add('activa'); pts[actual]?.classList.add('activo'); };
+      const reinicia = () => { clearInterval(timer); if (slides.length > 1 && !quieto) timer = setInterval(() => ir(actual + 1), 4200); };
+      if (slides.length > 1) {
+        const cont = document.createElement('div'); cont.className = 'puntos';
+        pts = slides.map((_, n) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Imagen ' + (n + 1)); b.onclick = () => { ir(n); reinicia(); }; cont.appendChild(b); return b; });
+        gal.appendChild(cont);
+      }
+      slides[0].classList.add('activa'); pts[0]?.classList.add('activo'); reinicia();
+      gal.addEventListener('mouseenter', () => clearInterval(timer));
+      gal.addEventListener('mouseleave', reinicia);
+    });
+  });
+})();
+</script>
+</body>
+</html>
